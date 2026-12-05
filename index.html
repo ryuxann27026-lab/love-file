@@ -3,203 +3,67 @@
 <html lang="my">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Our Little Love Story 💗</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our One Month Anniversary ❤️</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:linear-gradient(145deg,#ffe8f1,#fff5f8,#fce4ff);font-family:Arial,sans-serif;color:#824d68;padding:18px;min-height:100vh}
-main{max-width:460px;margin:20px auto;background:#ffffffed;border:2px solid #ffd0e3;border-radius:28px;padding:24px 19px;box-shadow:0 12px 35px #d98aaa40;text-align:center}
-h1{font-size:23px;color:#d45d91;line-height:1.5}
-p{line-height:1.9;white-space:pre-wrap}
-button{border:0;border-radius:18px;padding:14px 20px;background:#ed8bb5;color:white;font-size:16px;font-weight:bold;margin:8px;cursor:pointer}
-button:disabled{opacity:.45;cursor:not-allowed}
-input{width:100%;padding:14px;border:2px solid #f4b6d0;border-radius:14px;font-size:18px;margin:12px 0;text-align:center}
-textarea{width:100%;min-height:160px;padding:14px;border:2px solid #f4b6d0;border-radius:16px;font-size:16px;line-height:1.7}
-.card{background:#fff2f7;padding:17px;border-radius:20px;margin:15px 0}
-.hidden{display:none}
-video{width:100%;border-radius:18px;background:#fce4ef;margin-top:12px}
-.small{font-size:13px;color:#a4778c}
-.heart{font-size:30px;margin:8px}
+body{
+  margin:0; min-height:100vh; padding:24px;
+  display:grid; place-items:center;
+  background:linear-gradient(145deg,#ffe1ed,#fff4f8);
+  font-family:system-ui,sans-serif;color:#75445a;
+}
+.card{
+  width:min(100%,430px); padding:28px 22px;
+  background:#fff;border:2px solid #ffd0e1;
+  border-radius:28px;text-align:center;
+  box-shadow:0 12px 35px #d98ca533;
+}
+.teddy{font-size:65px}
+h1{font-size:24px}
+p{line-height:1.8}
+input,button{
+  width:100%;padding:14px;margin-top:12px;
+  border-radius:14px;font-size:16px;
+}
+input{border:1px solid #efb6ce}
+button{
+  border:0;background:#f18bb5;color:white;
+  font-weight:bold;cursor:pointer;
+}
+#letter{display:none;text-align:left}
+.heart{font-size:25px}
 </style>
 </head>
 <body>
-<main>
-<div class="heart">🧸 💗 🐰</div>
-<section id="password">
-<h1>မောင်တို့ရဲ့ Anniversary Date လေးကို Password အဖြစ်ထည့်ပါ ❤️</h1>
-<input id="pass" type="password" placeholder="Password">
-<button onclick="checkPassword()">ဝင်မယ် 💗</button>
-<p id="passMsg"></p>
-</section>
+<main class="card">
+  <section id="login">
+    <div class="teddy">🧸💗</div>
+    <h1>မောင်တို့ရဲ့ Anniversary Date လေးကို Password အဖြစ်ထည့်ပါ ❤️</h1>
+    <input id="password" type="password" placeholder="Password">
+    <button onclick="unlock()">ဝင်မယ် 💕</button>
+    <p id="error"></p>
+  </section>
 
-<section id="selfie" class="hidden">
-<h1>မမရဲ့ ချစ်စရာ Selfie လေး 📸</h1>
-<div class="card">
-<p>ဓာတ်ပုံရိုက်ပြီး မောင်ရဲ့ Telegram ဆီ ပို့ပေးမယ်နော်။ ပို့မယ်ဆိုတာ သဘောတူမှ ဆက်လုပ်ပါ။</p>
-<label><input id="photoConsent" type="checkbox" style="width:auto"> ဓာတ်ပုံကို မောင့်ဆီပို့ဖို့ သဘောတူပါတယ်။</label>
-</div>
-<button onclick="startCamera()">Camera ဖွင့်မယ် 📷</button>
-<video id="camera" autoplay playsinline class="hidden"></video>
-<button id="capture" class="hidden" onclick="takePhoto()">ဓာတ်ပုံရိုက်မယ် 💗</button>
-<canvas id="canvas" class="hidden"></canvas>
-<p id="photoMsg"></p>
-<button id="sendPhoto" class="hidden" onclick="uploadPhoto()">ပုံပို့မယ် 💌</button>
-<p class="small">ပုံပို့ပြီး မောင်က Telegram မှာ လက်ခံမှသာ ရှေ့ဆက်နိုင်မယ်။</p>
-</section>
-
-<section id="voice" class="hidden">
-<h1>မောင်ကို အာဘွားလေးပေးပြီး ရှေ့ဆက်လို့ရပါမယ်နော် 😘💗</h1>
-<div class="card">
-<p>အသံဖိုင်ကို အနည်းဆုံး 6 စက္ကန့် ရိုက်ကူးရမယ်။ အသံဖိုင်ကို မောင့် Telegram ဆီ ပို့မယ်။</p>
-<label><input id="audioConsent" type="checkbox" style="width:auto"> အသံဖိုင်ကို မောင့်ဆီပို့ဖို့ သဘောတူပါတယ်။</label>
-</div>
-<button id="recordBtn" onclick="recordVoice()">အသံစသွင်းမယ် 🎙️</button>
-<p id="recordMsg"></p>
-<audio id="audioPreview" controls class="hidden" style="width:100%"></audio>
-<button id="sendVoice" class="hidden" onclick="uploadVoice()">အသံပို့မယ် 💗</button>
-<p class="small">မောင် Telegram မှာ လက်ခံမှသာ စာဖတ်လို့ရမယ်။</p>
-</section>
-
-<section id="letter" class="hidden">
-<h1>Happy 1 Month Anniversary ပါ မမရေ… 🥺❤️</h1>
-<div class="card">
-<p id="letterText">ကိုယ်တို့နှစ်ယောက် ချစ်သူဖြစ်ခဲ့တာ ဒီနေ့ဆို တစ်လပြည့်သွားပြီနော်။ အချိန်က တစ်လပဲရှိသေးပေမဲ့ ကိုယ့်အတွက်တော့ အမှတ်တရတွေနဲ့ ပြည့်နေတဲ့ အချိန်လေးတစ်ခုပါပဲ။
-
-မမနဲ့ စကားစပြောခဲ့တဲ့နေ့လေးတွေကနေ ဒီနေ့အထိ ပြန်တွေးကြည့်မိတိုင်း ကိုယ့်မျက်နှာမှာ အပြုံးလေးတွေ အလိုလိုဖြစ်လာတယ်။ မမဆီက စာလေးတစ်ကြောင်းရတာ၊ အသံလေးကြားရတာ၊ မမနဲ့ စကားပြောရတာလေးတွေက ကိုယ့်ရဲ့နေ့ရက်တွေကို ပိုပြီးပျော်ရွှင်စေခဲ့တယ်။
-
-တစ်ခါတလေ ကိုယ်တို့နှစ်ယောက် စိတ်ကောက်တာတွေ၊ နားလည်မှုလွဲတာလေးတွေ ရှိခဲ့ရင်တောင် အဲဒါတွေကြောင့် ကိုယ်တို့ရဲ့ချစ်ခြင်းတွေ လျော့မသွားစေချင်ဘူး။ တစ်ယောက်နဲ့တစ်ယောက် ပိုနားလည်လာအောင်၊ ပိုဂရုစိုက်တတ်လာအောင် အတူတူကြိုးစားကြမယ်နော်။
-
-မမရေ… ကိုယ်က ပြည့်စုံတဲ့ချစ်သူတစ်ယောက် ဖြစ်ချင်မှဖြစ်မယ်။ တစ်ခါတလေ အမှားတွေလည်း လုပ်မိနိုင်တယ်။ မမစိတ်မကောင်းဖြစ်အောင်လည်း လုပ်မိနိုင်တယ်။ ဒါပေမဲ့ မမရဲ့ခံစားချက်တွေကို လျစ်လျူရှုမထားဘဲ နားထောင်ပေးဖို့၊ အမှားလုပ်မိရင် ပြင်ဆင်ဖို့နဲ့ မမကို တန်ဖိုးထားဖို့ အမြဲကြိုးစားသွားမယ်။
-
-မမပျော်နေတဲ့အချိန်မှာ အတူတူရယ်ပေးချင်သလို မမဝမ်းနည်းနေတဲ့အချိန်မှာလည်း တစ်ယောက်တည်း မခံစားစေချင်ဘူး။ မမရဲ့ ပျော်ရွှင်မှုတွေ၊ စိတ်ညစ်စရာတွေ၊ ပြောချင်တာလေးတွေကို ကိုယ့်ဆီမှာ အေးအေးဆေးဆေး ပြောပြလို့ရတဲ့သူ ဖြစ်ချင်တယ်။
-
-ကိုယ်တို့ရဲ့ အချစ်ဇာတ်လမ်းလေးက တစ်လပဲရှိသေးပေမဲ့ ဒီတစ်လလေးကို အမှတ်တရကောင်းတွေနဲ့ ဖြတ်သန်းနိုင်ခဲ့လို့ ကျေးဇူးတင်ပါတယ်။ နောက်လာမယ့် တစ်လတွေ၊ တစ်နှစ်တွေမှာလည်း ဒီထက်ပိုပြီး နားလည်မှုရှိရှိ၊ ချစ်ချစ်ခင်ခင်နဲ့ အတူတူလျှောက်လှမ်းသွားချင်တယ်။
-
-မမကို ချစ်တယ်ဆိုတဲ့စကားလေးကို နေ့တိုင်းပြောနေရုံနဲ့ မလုံလောက်ဘူးဆိုတာ သိပါတယ်။ အဲဒီစကားလေးကို ကိုယ့်ရဲ့အပြုအမူတွေနဲ့ပါ သက်သေပြသွားချင်တယ်။
-
-နောက်ထပ် Anniversary လေးတွေမှာလည်း ဒီလိုပဲ မမဘေးနားမှာ ရှိနေနိုင်ပါစေ။ ကိုယ်တို့နှစ်ယောက်ရဲ့ အမှတ်တရလေးတွေ အများကြီး ထပ်ဖန်တီးနိုင်ပါစေနော်။
-
-Happy 1 Month Anniversary ပါ ကိုယ့်ရဲ့ မမလေးရေ။ 🥹💗
-တစ်လပြည့်လေးကနေစပြီး နောက်ထပ်အချိန်တွေ အများကြီးအထိ ကိုယ်တို့နှစ်ယောက် အတူတူရှိသွားကြမယ်နော်။
-I LOVE YOU SO MUCH, MY LOVE. ❤️💍</p>
-</div>
-<h1>မမရဲ့ မှတ်ချက်လေး ရေးပေးပါနော် 💌</h1>
-<textarea id="comment" placeholder="မမရေးချင်တဲ့စာလေး ရေးပေးပါ..."></textarea>
-<button onclick="sendComment()">မှတ်ချက်ပို့မယ် 💗</button>
-<p id="commentMsg"></p>
-</section>
-<div class="heart">💗 🧸 💗</div>
+  <section id="letter" >
+    <div class="teddy">🧸🌷</div>
+    <h1>Happy One Month Anniversary ❤️</h1>
+    <p>မမရေ… 💗</p>
+    <p>ဒီနေ့လေးက မောင်တို့နှစ်ယောက်အတွက် အမှတ်တရနေ့လေးတစ်နေ့ပါ။ မမနဲ့အတူ ဖြတ်သန်းခဲ့ရတဲ့ အချိန်လေးတွေကို မောင် တန်ဖိုးထားပါတယ်။</p>
+    <p>ရှေ့ဆက်ပြီးလည်း တစ်ယောက်ကိုတစ်ယောက် နားလည်ပေးရင်း ပျော်ရွှင်စရာနေ့ရက်လေးတွေ အတူတူဖန်တီးသွားကြမယ်နော်။</p>
+    <p>မောင် မမကို အရမ်းချစ်တယ်။ ❤️</p>
+    <div class="heart">💗 💕 💗</div>
+  </section>
 </main>
 
 <script>
-const API="https://script.google.com/macros/s/AKfycbyN_W0RNOkOHMwiITvJ2--b-GnNXuNWFd_fYwYebzuAmNxi-F8s-88kL7RFlOI7KM1i/exec";
-const KEY="YOUR_SITE_API_KEY";
-const PASSWORD="9112026";
-let session=crypto.randomUUID();
-let photoBlob=null,audioBlob=null,stream=null,recorder=null,chunks=[],recordedSeconds=0;
-let currentStatus="";
-
-function show(id){
- ["password","selfie","voice","letter"].forEach(x=>document.getElementById(x).classList.add("hidden"));
- document.getElementById(id).classList.remove("hidden");
-}
-async function sendData(data){
- const body=new URLSearchParams({...data,apiKey:KEY,sessionId:session});
- await fetch(API,{method:"POST",mode:"no-cors",body});
-}
-async function checkPassword(){
- if(document.getElementById("pass").value===PASSWORD){
-  document.getElementById("passMsg").textContent="မှန်ကန်ပါတယ် ❤️";
-  await sendData({event:"password_correct"});
-  show("selfie");
- }else{
-  document.getElementById("passMsg").textContent="Password မှားနေပါတယ်နော် 🥺";
-  sendData({event:"password_wrong"});
- }
-}
-async function startCamera(){
- if(!document.getElementById("photoConsent").checked){alert("ဓာတ်ပုံပို့ရန် သဘောတူကြောင်း အရင်ရွေးပါ။");return}
- try{
-  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false});
-  const v=document.getElementById("camera");
-  v.srcObject=stream;v.classList.remove("hidden");
-  document.getElementById("capture").classList.remove("hidden");
- }catch(e){alert("Camera ဖွင့်မရပါ။ Browser permission စစ်ပါ။")}
-}
-function takePhoto(){
- const v=document.getElementById("camera"),c=document.getElementById("canvas");
- c.width=v.videoWidth;c.height=v.videoHeight;
- c.getContext("2d").drawImage(v,0,0);
- c.toBlob(b=>{photoBlob=b;document.getElementById("photoMsg").textContent="ပုံရပါပြီ ❤️";document.getElementById("sendPhoto").classList.remove("hidden")}, "image/jpeg",.8);
-}
-async function uploadPhoto(){
- if(!photoBlob)return;
- document.getElementById("photoMsg").textContent="ပို့နေပါတယ်...";
- await uploadBlob(photoBlob,"imageBase64","selfie");
- await waitApproval("selfie");
-}
-async function recordVoice(){
- if(!document.getElementById("audioConsent").checked){alert("အသံဖိုင်ပို့ရန် သဘောတူကြောင်း အရင်ရွေးပါ။");return}
- try{
-  const s=await navigator.mediaDevices.getUserMedia({audio:true});
-  recorder=new MediaRecorder(s);chunks=[];
-  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
-  recorder.onstop=()=>{
-   audioBlob=new Blob(chunks,{type:recorder.mimeType||"audio/webm"});
-   recordedSeconds=Math.round(audioBlob.size>0?Date.now()-recordStart:0)/1000;
-   const a=document.getElementById("audioPreview");
-   a.src=URL.createObjectURL(audioBlob);a.classList.remove("hidden");
-   s.getTracks().forEach(t=>t.stop());
-   document.getElementById("recordMsg").textContent="အသံသွင်းပြီးပါပြီ။";
-   if(recordedSeconds>=6)document.getElementById("sendVoice").classList.remove("hidden");
-   else document.getElementById("recordMsg").textContent="6 စက္ကန့် မပြည့်သေးပါ။ ပြန်သွင်းပါ။";
-  };
-  recorder.start();recordStart=Date.now();
-  document.getElementById("recordBtn").textContent="အသံရပ်မယ် ⏹️";
-  document.getElementById("recordBtn").onclick=()=>{if(recorder.state==="recording")recorder.stop();document.getElementById("recordBtn").textContent="အသံပြန်သွင်းမယ် 🎙️";document.getElementById("recordBtn").onclick=recordVoice};
- }catch(e){alert("Microphone permission လိုအပ်ပါတယ်။")}
-}
-let recordStart=0;
-async function uploadVoice(){
- if(!audioBlob||recordedSeconds<6){alert("အသံအနည်းဆုံး 6 စက္ကန့် လိုပါတယ်။");return}
- document.getElementById("recordMsg").textContent="အသံပို့နေပါတယ်...";
- await uploadBlob(audioBlob,"audioBase64","voice");
- await waitApproval("voice");
-}
-async function uploadBlob(blob,field,type){
- const base64=await new Promise((resolve,reject)=>{
-  const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(blob);
- });
- await sendData({[field]:base64});
-}
-function waitApproval(type){
- currentStatus=type;
- const msg=type==="selfie"?"ပုံကို မောင်စစ်ဆေးနေပါတယ်။":"အသံကို မောင်စစ်ဆေးနေပါတယ်။";
- const target=type==="selfie"?"photoMsg":"recordMsg";
- document.getElementById(target).textContent=msg;
- const timer=setInterval(async()=>{
-  try{
-   const url=API+"?action=status&apiKey="+encodeURIComponent(KEY)+"&sessionId="+encodeURIComponent(session)+"&type="+type+"&callback=approvalCallback";
-   window.approvalCallback=(data)=>{
-    if(data.status==="approved"){
-     clearInterval(timer);
-     if(type==="selfie")show("voice");else show("letter");
-    }
-    if(data.status==="rejected"){
-     clearInterval(timer);
-     document.getElementById(target).textContent="မောင်က လက်မခံသေးပါ။ ပြန်ပို့ပေးပါနော်။";
-    }
-   };
-   const script=document.createElement("script");script.src=url;
-   document.body.appendChild(script);script.onload=()=>script.remove();script.onerror=()=>script.remove();
-  }catch(e){}
- },4000);
-}
-async function sendComment(){
- const comment=document.getElementById("comment").value;
- if(!comment.trim()){alert("မှတ်ချက်လေး ရေးပေးပါနော်");return}
- await sendData({event:"comment_sent",comment:comment});
- document.getElementById("commentMsg").textContent="မှတ်ချက်ပို့ပြီးပါပြီ 💗";
+function unlock(){
+  if(document.getElementById("password").value==="9112026"){
+    document.getElementById("login").style.display="none";
+    document.getElementById("letter").style.display="block";
+  }else{
+    document.getElementById("error").textContent="Password မှားနေပါတယ်နော် 💔";
+  }
 }
 </script>
 </body>
