@@ -227,36 +227,32 @@ async function sendVoice(){
 
 function checkStatus(){
  const callback="statusCallback";
+ const old=document.getElementById("statusScript");
+ if(old) old.remove();
+
  window[callback]=function(data){
-  if(data.selfie==="accepted"){show("voice");}
-  else if(data.selfie==="rejected"){
+  if(data.selfie==="accepted"){
+   show("voice");
+  }else if(data.selfie==="rejected"){
    show("selfie");
    document.getElementById("selfieMsg").textContent="မောင်က ဓာတ်ပုံကို လက်မခံသေးပါ။ ပြန်ရွေးပေးပါနော်။";
   }
-  if(data.voice==="accepted"){show("letter");}
-  else if(data.voice==="rejected"){
+
+  if(data.voice==="accepted"){
+   show("letter");
+  }else if(data.voice==="rejected"){
    show("voice");
    document.getElementById("voiceMsg").textContent="မောင်က အသံကို လက်မခံသေးပါ။ အသံပြန်သွင်းပေးပါနော်။";
   }
  };
- const script=document.createElement("script");
- script.src=API+"?action=status&callback="+callback+"&t="+Date.now();
- script.onerror=()=>{document.getElementById("selfieStatus").textContent="အခြေအနေစစ်မရပါ။ ပြန်စမ်းပါ။";};
- document.body.appendChild(script);
- script.onload=()=>script.remove();
-}
 
-async function sendComment(){
- const message=document.getElementById("comment").value.trim();
- const msg=document.getElementById("commentMsg");
- if(!message){msg.textContent="စာလေးရေးပေးပါနော်။";return;}
- msg.textContent="ပို့နေပါတယ်...";
- try{
-  await postData({type:"comment",message:message});
-  msg.textContent="မောင်ဆီ ပို့ပြီးပါပြီ ❤️";
-  document.getElementById("comment").value="";
- }catch(e){msg.textContent="ပို့မရပါ။ ပြန်စမ်းကြည့်ပါ။";}
+ const script=document.createElement("script");
+ script.id="statusScript";
+ script.src=API+"?action=status&callback="+callback+"&t="+Date.now();
+ script.onerror=()=>{
+  document.getElementById("selfieStatus").textContent="အခြေအနေစစ်မရပါ။ ပြန်စမ်းပါ။";
+  script.remove();
+ };
+ script.onload=()=>script.remove();
+ document.body.appendChild(script);
 }
-</script>
-</body>
-</html>
